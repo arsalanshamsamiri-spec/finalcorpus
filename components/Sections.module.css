@@ -1,0 +1,649 @@
+/* ---------- privacy flow ---------- */
+.privacy {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.privacyStep {
+  background: var(--panel);
+  padding: clamp(1.1rem, 2.4vw, 1.75rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  min-height: 15rem;
+}
+
+.privacyText {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.privacyText h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.privacyText p {
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.privacyPic {
+  justify-self: end;
+}
+
+@media (max-width: 800px) {
+  .privacy {
+    grid-template-columns: 1fr;
+  }
+  .privacyStep {
+    min-height: 0;
+  }
+}
+
+/* ---------- stations ---------- */
+.stations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.station {
+  background: var(--panel);
+  padding: 1.1rem 1rem 1.2rem;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+  transition: background 0.2s var(--ease);
+}
+
+.station:target,
+.stationOn {
+  background: var(--panel-2);
+  box-shadow: inset 0 3px 0 var(--green);
+}
+
+.stationHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stationIcon {
+  color: var(--green);
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.station h3 {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.stationHow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.stationList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.83rem;
+  color: var(--text-2);
+}
+
+.stationList li {
+  padding-left: 0.85rem;
+  position: relative;
+}
+
+.stationList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.35rem;
+  height: 1px;
+  background: var(--green);
+}
+
+.stationBody {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .stations {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .stations {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* full-width variant used on the device page */
+.stationsFull {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stationsFull .station {
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.1rem;
+  padding: 1.35rem 1.25rem;
+}
+
+.stationsFull .stationHead {
+  grid-column: 2;
+}
+
+.stationsFull .stationNumCol {
+  grid-row: 1 / span 4;
+}
+
+.stationsFull .stationBody,
+.stationsFull .stationList,
+.stationsFull .stationPhoto {
+  grid-column: 2;
+}
+
+@media (max-width: 720px) {
+  .stationsFull {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- sanitation ---------- */
+.sanitation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+}
+
+.sanSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.sanStep {
+  background: var(--panel);
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.95rem 1.1rem;
+  transition: background 0.3s var(--ease);
+  min-height: 3.6rem;
+}
+
+.sanOn {
+  background: var(--panel-2);
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.sanIcon {
+  color: var(--text-3);
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.sanOn .sanIcon {
+  color: var(--green);
+}
+
+.sanTitle {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.sanBody {
+  color: var(--text-2);
+  font-size: 0.85rem;
+}
+
+.sanSec {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 15rem;
+  height: 15rem;
+  margin: 0 auto;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--panel-3);
+  stroke-width: 6;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.ringInner {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.ringNum {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ringLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.ringSub {
+  font-size: 0.8rem;
+  color: var(--text-2);
+  max-width: 9rem;
+}
+
+@media (max-width: 800px) {
+  .sanitation {
+    grid-template-columns: 1fr;
+  }
+  .ring {
+    order: -1;
+    width: 12rem;
+    height: 12rem;
+  }
+  .ringNum {
+    font-size: 3rem;
+  }
+}
+
+/* ---------- architecture ---------- */
+.arch {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.archRow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+  position: relative;
+}
+
+.archNode {
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.1rem 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  position: relative;
+}
+
+.archNode::after {
+  /* the arrow to the next node */
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.75rem;
+  width: 0.75rem;
+  height: 1px;
+  background: var(--green);
+}
+
+.archNode:last-child::after {
+  display: none;
+}
+
+.archNode::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: -0.65rem;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--green);
+  z-index: 1;
+}
+
+.archNode:last-child::before {
+  display: none;
+}
+
+.archIcon {
+  color: var(--green);
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.archNode h3 {
+  font-size: 1.05rem;
+}
+
+.archSub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.archList {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--text-2);
+}
+
+.archList li::before {
+  content: "· ";
+  color: var(--green);
+}
+
+.archCore {
+  border-color: rgba(78, 243, 124, 0.35);
+}
+
+.archLoopLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.archLoopLabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(78, 243, 124, 0.35);
+}
+
+.archOptional {
+  border: 1px dashed var(--line-3);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.archOptHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.archOptHead h3 {
+  font-size: 1rem;
+}
+
+.archOptItems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.archOptItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text-2);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.archOptItem svg {
+  color: var(--text-3);
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.archNote {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  max-width: 44rem;
+}
+
+@media (max-width: 900px) {
+  .archRow {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+  .archNode::after {
+    top: auto;
+    right: auto;
+    bottom: -1.4rem;
+    left: 50%;
+    width: 1px;
+    height: 1.4rem;
+  }
+  .archNode::before {
+    top: auto;
+    right: auto;
+    bottom: -1.3rem;
+    left: calc(50% - 4px);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--green);
+    border-bottom: 0;
+  }
+  .archOptItems {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- spec sheet ---------- */
+.specs {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin: 0;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: 1rem;
+  background: var(--panel);
+  padding: 0.95rem 1.1rem;
+  align-items: baseline;
+}
+
+.specRow dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.specRow dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--text);
+  font-feature-settings: "tnum";
+}
+
+/* ---------- environments / durability / people ---------- */
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tiles4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tiles5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tile {
+  background: var(--panel);
+  padding: 1.1rem 1rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.tileIcon {
+  color: var(--green);
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.tile h3 {
+  font-size: 1rem;
+}
+
+.tileSub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.tilePhoto {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .tiles4,
+  .tiles5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .tiles4,
+  .tiles5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.benefits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+
+.benefits li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  color: var(--text-2);
+  font-size: 0.95rem;
+}
+
+.benefits li svg {
+  color: var(--green);
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 560px) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+}

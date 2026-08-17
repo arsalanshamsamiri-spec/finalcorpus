@@ -1,0 +1,75 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+  padding-top: clamp(1.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.aside {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.aside p {
+  color: var(--text-2);
+}
+
+.reasons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.reasons li {
+  background: var(--panel);
+  padding: 0.85rem 1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.reasons svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--green);
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.reasons strong {
+  color: var(--text);
+  display: block;
+}
+
+.reserve {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reserve h3 {
+  font-size: 1.2rem;
+}
+
+.reserve p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

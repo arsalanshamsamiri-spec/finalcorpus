@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="75%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#151b1e"/>
+      <stop offset="1" stop-color="#0b0d0e"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g transform="translate(860 110)" fill="none" stroke="rgba(230,235,233,0.5)" stroke-width="3" stroke-linejoin="round">
+    <path d="M40 60 200 40l40 34-160 26z" stroke="rgba(230,235,233,0.7)"/>
+    <path d="M30 100h190l40 30H70z"/>
+    <path d="M30 100v300h190V100M220 100l40 30v300l-40-30M30 400l40 30h190"/>
+    <rect x="52" y="130" width="110" height="250" rx="4"/>
+    <rect x="66" y="152" width="82" height="130" rx="3" stroke="rgba(230,235,233,0.3)"/>
+    <rect x="178" y="190" width="30" height="42" rx="3" stroke="#4ef37c"/>
+    <circle cx="193" cy="204" r="4.5" fill="#4ef37c" stroke="none"/>
+    <rect x="188" y="211" width="10" height="14" rx="3" fill="#4ef37c" stroke="none"/>
+    <path d="M30 396h190" stroke="#4ef37c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="#e6ebe9" font-family="Inter, Helvetica, Arial, sans-serif">
+    <text x="80" y="140" font-size="22" font-weight="600" letter-spacing="4" fill="#4ef37c">CORPUS MEDTECH</text>
+    <text x="80" y="270" font-size="72" font-weight="600" letter-spacing="-2">A clinic where</text>
+    <text x="80" y="350" font-size="72" font-weight="600" letter-spacing="-2">there is no clinician.</text>
+    <text x="80" y="430" font-size="26" fill="#9aa4a8">AI Medical Diagnostic Pod · solar · 100% offline · voice-first</text>
+    <text x="80" y="520" font-size="22" fill="#6c777c" letter-spacing="3">LAUNCHING NOVEMBER 2026</text>
+  </g>
+</svg>

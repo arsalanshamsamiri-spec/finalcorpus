@@ -1,0 +1,83 @@
+.countdown {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.unit {
+  background: var(--panel);
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  padding: clamp(1.1rem, 3vw, 2rem) 0.5rem;
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--panel-3);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--green);
+  transition: width 1s linear;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.launched {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--green);
+}
+
+.compact .units {
+  border-radius: var(--radius);
+}
+
+.compact .unit {
+  padding: 0.75rem 0.4rem;
+  gap: 0.15rem;
+}
+
+.compact .value {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+}
+
+.compact .label {
+  font-size: 0.6rem;
+}

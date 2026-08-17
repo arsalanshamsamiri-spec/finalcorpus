@@ -1,0 +1,83 @@
+.figure {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--text-2);
+  background: linear-gradient(to top, rgba(11, 13, 14, 0.85), rgba(11, 13, 14, 0));
+}
+
+.placeholder {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 14px,
+    rgba(255, 255, 255, 0.025) 14px 15px
+  );
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow: hidden;
+  min-height: 7rem;
+}
+
+.inner {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: center;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line-3);
+  border-radius: var(--radius);
+  max-width: 24rem;
+  background: rgba(11, 13, 14, 0.5);
+}
+
+.icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--text-3);
+  margin-bottom: 0.2rem;
+}
+
+.file {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--green);
+  word-break: break-all;
+}
+
+.what {
+  font-size: 0.85rem;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 0.3rem;
+}

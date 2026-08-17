@@ -1,0 +1,178 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.compact {
+  grid-template-columns: 1fr;
+}
+
+.screenCol {
+  display: grid;
+  gap: 0.9rem;
+  position: sticky;
+  top: calc(var(--nav-h) + 1rem);
+}
+
+.swipeArea {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ctl {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-left: 0.7em;
+  padding-right: 0.7em;
+}
+
+.ctl svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.ctlLabel {
+  font-size: 0.8rem;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
+.on {
+  color: var(--green);
+}
+
+.dots {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0 0.25rem;
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--panel-3);
+  padding: 0;
+  transition: width 0.25s var(--ease), background 0.25s var(--ease);
+  position: relative;
+}
+
+/* enlarge the hit target without enlarging the dot */
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.85rem -0.35rem;
+}
+
+.dotDone {
+  background: var(--green-deep);
+}
+
+.dotOn {
+  width: 1.5rem;
+  background: var(--green);
+}
+
+.stationLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text-2);
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.stationLink:hover {
+  color: var(--green);
+}
+
+.stationLink .arrow {
+  width: 1rem;
+  height: 1rem;
+  color: var(--green);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.list li {
+  background: var(--panel);
+}
+
+.list button {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  text-align: left;
+  padding: 0.95rem 1rem;
+  background: none;
+  border: 0;
+  color: inherit;
+  min-height: 3.5rem;
+  transition: background 0.15s var(--ease);
+}
+
+.list button:hover {
+  background: var(--panel-2);
+}
+
+.liOn {
+  background: var(--panel-2) !important;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+
+.liText {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.liSay {
+  font-size: 0.95rem;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.liOn .liSay {
+  color: var(--text);
+}
+
+.liMeta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+@media (max-width: 900px) {
+  .root {
+    grid-template-columns: 1fr;
+  }
+  .screenCol {
+    position: static;
+  }
+}

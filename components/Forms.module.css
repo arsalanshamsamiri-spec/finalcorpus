@@ -1,0 +1,142 @@
+.inlineWrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-items: flex-start;
+}
+
+.inlineError {
+  font-size: 0.8rem;
+  color: #ffb1b1;
+  max-width: 22rem;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 34rem;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+@media (max-width: 560px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.25rem;
+}
+
+.small {
+  font-size: 0.82rem;
+  color: var(--text-3);
+  max-width: 30rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  color: var(--text-2);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--line-3);
+  color: var(--text);
+}
+
+.chipActive {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.amountRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.amount {
+  min-width: 5.2rem;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-2);
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease);
+}
+
+.amountActive {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.customRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.customRow span {
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+
+.customRow input {
+  width: 12rem;
+  min-height: 3rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.customRow input:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-dim);
+}
+
+.success {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(78, 243, 124, 0.45);
+  background: var(--green-dim);
+  max-width: 34rem;
+}
+
+.success h3 {
+  color: var(--green);
+}
